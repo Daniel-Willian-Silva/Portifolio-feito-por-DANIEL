@@ -1,0 +1,193 @@
+/* ==========================================================================
+   CORES E LETRAS 3D (estilos/tema.css)
+   Somente temas preto e branco — no preto, âmbar/cobre refinado e discreto
+   como detalhe; sem roxo. Tema branco: letras pretas/grafite.
+   Para mudar uma cor, altere a variável --... do tema desejado abaixo.
+   ========================================================================== */
+@import "tailwindcss";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+/* Paleta premium: preto profundo / branco gelo, com âmbar/cobre discreto
+   só como detalhe. Somente temas preto e branco, sem roxo.
+   Letras bem destacadas (pedido do Daniel): no preto, texto principal em
+   branco puro e texto secundário (--dim) quase branco, sem cinza apagado;
+   a hierarquia fica só num toque quente bem sutil do --dim. */
+:root,
+[data-theme="black"] {
+  color-scheme: dark;
+  --bg: #050505;
+  --surface: rgba(20, 18, 16, 0.72);
+  --surface-solid: #141210;
+  --text: #ffffff;
+  --dim: #f0eadd;
+  --border: rgba(255, 255, 255, 0.24);
+  --accent: #f0b269;
+  --accent-deep: #b97a34;
+  --on-accent: #1c1206;
+  --extrude: #4a3420;
+  --extrude-2: #241a10;
+  --glow: rgba(226, 164, 92, 0.22);
+  --radius: 18px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+[data-theme="white"] {
+  color-scheme: light;
+  /* Tema branco: branco gelo neutro, letras e controles pretos; galáxia e
+     buraco também pretos aqui, só o núcleo continua branco. Letras bem
+     destacadas: texto principal quase preto puro e secundário (--dim) bem
+     escuro, sem cinza claro apagado. */
+  --bg: #faf9f7;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-solid: #ffffff;
+  --text: #0a0908;
+  --dim: #23201c;
+  --border: rgba(10, 9, 8, 0.3);
+  --accent: #0a0908;
+  --accent-deep: #000000;
+  --on-accent: #ffffff;
+  --extrude: #a8a29a;
+  --extrude-2: #cfccc5;
+  --glow: rgba(20, 19, 17, 0.18);
+}
+
+
+html {
+  scroll-behavior: smooth;
+  /* Recorte horizontal na página (antes ficava no <main>): permite a faixa
+     marquee encostar nos dois lados da tela sem criar rolagem lateral. */
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Placeholder dos campos também bem legível nos dois temas (sem cinza
+   apagado): usa a cor do texto secundário já reforçada acima. */
+::placeholder {
+  color: var(--dim);
+  opacity: 1;
+}
+
+.font-display {
+  font-family: "Unbounded", "Manrope", system-ui, sans-serif;
+}
+
+/* 3D extruded letters: gradient face + stacked extrusion shadows + soft cast. */
+.letters-3d {
+  background: linear-gradient(
+    175deg,
+    var(--text) 8%,
+    var(--text) 42%,
+    var(--accent) 78%,
+    var(--accent-deep) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 1px 0 var(--extrude))
+    drop-shadow(0 2px 0 var(--extrude))
+    drop-shadow(0 3px 0 var(--extrude-2))
+    drop-shadow(0 5px 0 var(--extrude-2))
+    drop-shadow(0 10px 18px rgba(0, 0, 0, 0.38));
+}
+
+.letters-3d-soft {
+  color: var(--text);
+  text-shadow:
+    0 1px 0 var(--extrude),
+    0 2px 0 var(--extrude-2),
+    0 4px 0 var(--extrude-2),
+    0 8px 16px rgba(0, 0, 0, 0.32);
+}
+
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+}
+
+.hairline {
+  border-color: var(--border);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keeps hero copy readable where a galaxy arm passes behind it. */
+.readable {
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9), 0 0 3px rgba(0, 0, 0, 0.95);
+}
+[data-theme="white"] .readable {
+  text-shadow: 0 1px 14px rgba(250, 249, 247, 0.95), 0 0 3px rgba(250, 249, 247, 0.95);
+}
+
+/* White theme: giant 3D letters are black/graphite (copper only as a faint
+   tail at the very bottom), with neutral gray extrusion for depth. */
+[data-theme="white"] .letters-3d {
+  background: linear-gradient(
+    175deg,
+    #0d0c0b 0%,
+    #171512 55%,
+    #2c2925 86%,
+    #6e4a2c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="white"] .glass {
+  box-shadow: 0 18px 44px rgba(20, 19, 17, 0.12);
+}
+.readable .letters-3d {
+  text-shadow: none;
+}

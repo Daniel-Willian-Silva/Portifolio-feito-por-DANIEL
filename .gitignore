@@ -1,0 +1,11 @@
+node_modules/
+# Senha (hash local) e edições: nunca vão para o Git/GitHub.
+data/state.json
+# Variáveis de ambiente com valores de verdade: nunca vão para o Git.
+# Só o .env.example (vazio, sem senha) é versionado.
+.env
+.env.*
+!.env.example
+
+# Site compilado pelo build (npm run build): não versionar.
+public/

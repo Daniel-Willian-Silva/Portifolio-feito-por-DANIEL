@@ -1,0 +1,32 @@
+{
+  "name": "portfolio-daniel-william",
+  "version": "3.0.0",
+  "description": "Portfólio premium de Daniel William — Node.js + Express, pronto para Vercel, com área de modificação protegida por senha.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build": "vite build"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@fontsource/manrope": "^5.1.0",
+    "@fontsource/unbounded": "^5.1.0",
+    "@tailwindcss/vite": "^4.1.13",
+    "@tanstack/react-query": "^5.100.10",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "gsap": "^3.12.5",
+    "lucide-react": "^0.469.0",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.7"
+  }
+}

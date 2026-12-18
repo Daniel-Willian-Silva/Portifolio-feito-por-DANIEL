@@ -1,0 +1,8 @@
+Rodando LOCALMENTE (no seu computador), o servidor cria state.json nesta
+pasta ao usar o painel de modificação (hash da senha + edições).
+Esse arquivo está no .gitignore: nunca compartilhe nem faça commit dele.
+
+Na VERCEL é diferente: a senha não fica em arquivo nenhum do projeto.
+Ela vem das variáveis de ambiente do projeto na Vercel
+(ADMIN_PASSWORD_HASH + ADMIN_PASSWORD_SALT, ou ADMIN_PASSWORD).
+Veja o passo a passo no README.md.
