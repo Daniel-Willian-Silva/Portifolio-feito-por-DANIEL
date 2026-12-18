@@ -387,8 +387,8 @@ export function App() {
               alt={ui.about.photoAlt}
               className="h-14 w-14 rounded-full border-2 border-[var(--accent)] object-cover object-top lg:hidden"
             />
-          <p className="hairline inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-extrabold tracking-[0.18em] text-[var(--text)]">
-            <span className="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+          {/* Card de disponibilidade: só o texto, sem pontinho decorativo (pedido do Daniel). */}
+          <p className="hairline inline-flex items-center rounded-full border px-3.5 py-1.5 text-[11px] font-extrabold tracking-[0.18em] text-[var(--text)]">
             {availability}
           </p>
           </div>
@@ -798,8 +798,8 @@ export function App() {
   const contactView = (
     <section className="relative pt-24 lg:pt-28">
       {sectionHeading(ui.contact.sectionLabel, ui.contact.headingTop, ui.contact.headingAccent)}
-      <p className="gs-in hairline mt-6 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-extrabold tracking-[0.18em] text-[var(--text)]">
-        <span className="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+      {/* Mesmo card de disponibilidade do hero: só o texto, sem pontinho. */}
+      <p className="gs-in hairline mt-6 inline-flex items-center rounded-full border px-3.5 py-1.5 text-[11px] font-extrabold tracking-[0.18em] text-[var(--text)]">
         {ui.contact.availability}
       </p>
       <p className="gs-in mt-5 text-sm font-extrabold tracking-[0.24em] text-[var(--accent)]">
